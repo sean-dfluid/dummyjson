@@ -1,10 +1,10 @@
 'use client';
 
 import styles from "@/app/page.module.css";
-import SortSelect from "@/components/SortSelect";
+import SortSelect from "@/lib/SortSelect/SortSelect";
 import CategoryTab from "@/components/CategoryTab";
 import ProductContents from "@/components/ProductContents";
-import {Category, SortOption} from "@/lib/types";
+import {Category, SORT_OPTIONS_MAP, SortOption} from "@/lib/types";
 import {useProductBrowse} from "@/hooks/useProductBrowse";
 
 interface HomeClientProps {
@@ -23,7 +23,7 @@ export default function HomeClient(props: HomeClientProps) {
       <CategoryTab value={tab} onChange={handleTab} categories={props.categories}/>
 
       {/*Select*/}
-      <SortSelect value={sort} onChange={handleSort}/>
+      <SortSelect title="Sorting" value={sort} onChange={handleSort} sortOptions={SORT_OPTIONS_MAP}/>
 
       {/*Contents*/}
       <ProductContents

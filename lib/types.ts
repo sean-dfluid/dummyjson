@@ -35,4 +35,17 @@ export const sortOptionLabel: Record<SortOption, string> = {
 export const SORT_OPTIONS_MAP = SORT_OPTIONS.map((v) => ({
   value: v,
   label: sortOptionLabel[v]
-}))
+})) satisfies { value: SortOption; label: string }[]
+
+export function mapSortOption(option: SortOption) {
+  switch (option) {
+    case "price_desc":
+      return { sortBy: "price" as const, order: "desc" as const };
+    case "price_asc":
+      return { sortBy: "price" as const, order: "asc" as const };
+    case "title_asc":
+      return { sortBy: "title" as const, order: "asc" as const };
+    case "title_desc":
+      return { sortBy: "title" as const, order: "desc" as const };
+  }
+}

@@ -5,13 +5,13 @@ import styles from "@/app/page.module.css";
 import {ChevronDownIcon} from "@radix-ui/react-icons";
 
 interface SelectOption <T extends string>{
-  value: T;
+  value?: T;
   label: string;
 }
 
 interface SortSelectProps <T extends string>{
   title: string;
-  value: T;
+  value?: T;
   onChange: (value: T) => void;
   sortOptions: SelectOption<T>[]
 }
@@ -22,7 +22,7 @@ function SortSelect<T extends string>({title, value, onChange, sortOptions}: Sor
     <Select.Root value={value} onValueChange={onChange}>
       <Select.Trigger className={styles.SelectTrigger}>
         <Select.Value placeholder={title} />
-        <Select.Icon className={styles.SelectIcon}>
+        <Select.Icon>
           <ChevronDownIcon />
         </Select.Icon>
       </Select.Trigger>

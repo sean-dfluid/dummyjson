@@ -4,32 +4,23 @@ import styles from "@/app/page.module.css";
 import SortSelect from "@/lib/SortSelect/SortSelect";
 import CategoryTab from "@/components/CategoryTab";
 import ProductContents from "@/components/ProductContents";
-import {Category, SORT_OPTIONS_MAP, SortOption, SORT_OPTIONS} from "@/lib/types";
+import {Category, SORT_OPTIONS_MAP, SortOption, SORT_OPTIONS, ProductsResponse} from "@/lib/types";
 import { useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {useInfiniteQuery} from "@tanstack/react-query";
 import {fetchProductsByCategory} from "@/lib/api/productService";
+import {mapSortOption} from "@/lib/types";
 
-function mapSortOption(option: SortOption) {
-  switch (option) {
-    case "price_desc":
-      return { sortBy: "price" as const, order: "desc" as const };
-    case "price_asc":
-      return { sortBy: "price" as const, order: "asc" as const };
-    case "title_asc":
-      return { sortBy: "title" as const, order: "asc" as const };
-    case "title_desc":
-      return { sortBy: "title" as const, order: "desc" as const };
-  }
-}
-
-export function useProductsByCategory(slug: string, limit: number, sort: SortOption) {
+export function useProductsByCategory(slug: string, limit: number, sort: SortOption, initialPage: ProductsResponse) {
   const {sortBy, order} = mapSortOption(sort);
 
   return useInfiniteQuery({
     queryKey: ["products", slug, limit, sortBy, order],
     enabled: !!slug,
     initialPageParam: 0,
+    initialData: initialPage
+      ? { pages: [initialPage], pageParams: [0] }
+      : undefined,
 
     queryFn: ({pageParam}) =>
       fetchProductsByCategory({
@@ -47,6 +38,7 @@ type Args = {
   categories: Category[];
   initialCategory: string;
   initialSort: SortOption;
+  initialPage: ProductsResponse;
   limit: number;
 };
 
@@ -54,7 +46,7 @@ function isSortOption(v: string | null): v is SortOption {
   return v !== null && SORT_OPTIONS.includes(v as SortOption);
 }
 
-function useProductBrowse({ initialCategory, initialSort, limit }: Args) {
+function useProductBrowse({ initialCategory, initialSort, limit, initialPage }: Args) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -77,7 +69,7 @@ function useProductBrowse({ initialCategory, initialSort, limit }: Args) {
 
   const onProductClick = (id: number) => router.push(`/product/${id}`);
 
-  const productsQuery = useProductsByCategory(tab, limit, sort);
+  const productsQuery = useProductsByCategory(tab, limit, sort, initialPage);
   const products = useMemo(
     () => productsQuery.data?.pages.flatMap((p) => p.products) ?? [],
     [productsQuery.data]
@@ -91,6 +83,7 @@ interface ProductListProps {
   initialCategory: string;
   initialSort: SortOption;
   limit: number;
+  initialPage: ProductsResponse;
 }
 
 export default function ProductList(props: ProductListProps) {
@@ -99,10 +92,21 @@ export default function ProductList(props: ProductListProps) {
   return (
     <main className={styles.main}>
       {/*Tab*/}
-      <CategoryTab value={tab} onChange={handleTab} categories={props.categories}/>
+      <CategoryTab
+        value={tab}
+        onChange={handleTab}
+        categories={props.categories}
+      />
 
       {/*Select*/}
-      <SortSelect title="Sorting" value={sort} onChange={handleSort} sortOptions={SORT_OPTIONS_MAP}/>
+      {/*공통컴포넌트로 빼면서 제네릭 타입을 사용했는데, 그래서인지 value와 sortOptions 넘길 때 타입 에러가 떠서 타입 고정을 해줌*/}
+      {/*이렇게하지 않고 방법이 있나요...*/}
+      <SortSelect <SortOption>
+        title="Sorting"
+        value={sort}
+        onChange={handleSort}
+        sortOptions={SORT_OPTIONS_MAP}
+      />
 
       {/*Contents*/}
       <ProductContents

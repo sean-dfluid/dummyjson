@@ -1,6 +1,6 @@
 import {fetchCategories} from "@/lib/api/ProductService/fetchCategories";
 import {SORT_OPTIONS, SortOption} from "@/lib/types";
-import HomeClient from "@/components/HomeClient";
+import ProductList from "@/components/ProductList";
 
 type PageProps = {
   searchParams: { category?: string; sort?: string };
@@ -22,7 +22,7 @@ export default async function Home({ searchParams }: PageProps) {
       : "price_desc";
 
   return (
-    <HomeClient
+    <ProductList
       categories={categories}
       initialCategory={initialCategory}
       initialSort={initialSort}

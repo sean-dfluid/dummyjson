@@ -8,7 +8,7 @@ import {Category, SORT_OPTIONS_MAP, SortOption, SORT_OPTIONS} from "@/lib/types"
 import { useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {useInfiniteQuery} from "@tanstack/react-query";
-import {fetchProductsByCategory} from "@/lib/api/ProductService/fetchProductsByCategory";
+import {fetchProductsByCategory} from "@/lib/api/productService";
 
 function mapSortOption(option: SortOption) {
   switch (option) {

@@ -1,4 +1,4 @@
-import {fetchProductById} from "@/lib/api/ProductService/fetchProductById";
+import {fetchProductById} from "@/lib/api/productService";
 import AddToCartButton from "@/components/AddToCartButton";
 
 export default async function ProductDetailPage({ params }: { params: { id: string }; }) {

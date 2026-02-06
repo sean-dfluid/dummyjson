@@ -1,5 +1,5 @@
 import ProductList from "@/components/ProductList";
-import {fetchCategories} from "@/lib/api/ProductService/fetchCategories";
+import {fetchCategories} from "@/lib/api/productService";
 import {SORT_OPTIONS, SortOption} from "@/lib/types";
 
 type PageProps = {

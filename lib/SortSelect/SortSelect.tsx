@@ -34,7 +34,7 @@ function SortSelect<T extends string>({title, value, onChange, sortOptions}: Sor
               <Select.Label className={styles.SelectLabel}>Sort</Select.Label>
             {
               sortOptions.map((option ) => (
-                <Select.Item key={option.value} className={styles.SelectItem} value={option.value}>
+                <Select.Item key={option.value} className={styles.SelectItem} value={String(option.value)}>
                   <Select.ItemText>{option.label}</Select.ItemText>
                   <Select.ItemIndicator />
                   <Select.Separator className={styles.SelectSeparator}/>
